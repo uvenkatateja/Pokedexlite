@@ -1,26 +1,317 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   DARK THEME (default)
+   ============================================================ */
+:root,
+.dark {
+  --background: oklch(0.10 0.01 270);
+  --foreground: oklch(0.97 0.005 270);
+  --card: oklch(0.14 0.015 270);
+  --card-foreground: oklch(0.97 0.005 270);
+  --popover: oklch(0.14 0.015 270);
+  --popover-foreground: oklch(0.97 0.005 270);
+  --primary: oklch(0.65 0.22 25);
+  --primary-foreground: oklch(0.97 0 0);
+  --secondary: oklch(0.18 0.015 270);
+  --secondary-foreground: oklch(0.85 0.01 270);
+  --muted: oklch(0.18 0.012 270);
+  --muted-foreground: oklch(0.60 0.02 270);
+  --accent: oklch(0.20 0.02 270);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.62 0.22 25);
+  --border: oklch(0.22 0.015 270);
+  --input: oklch(0.18 0.015 270);
+  --ring: oklch(0.65 0.22 25);
+  --radius: 0.75rem;
+
+  /* Semantic surface tokens */
+  --surface-1: oklch(0.14 0.015 270);   /* card bg */
+  --surface-2: oklch(0.16 0.015 270);   /* input / pill bg */
+  --surface-3: oklch(0.18 0.015 270);   /* hover / inset */
+  --surface-4: oklch(0.20 0.015 270);   /* stat track */
+  --surface-border: oklch(0.22 0.015 270);
+  --body-bg: oklch(0.10 0.01 270);
+
+  --text-primary: rgba(255,255,255,1);
+  --text-secondary: rgba(255,255,255,0.65);
+  --text-muted: rgba(255,255,255,0.35);
+  --text-faint: rgba(255,255,255,0.12);
+
+  --shimmer-from: oklch(0.18 0.015 270);
+  --shimmer-via: oklch(0.22 0.015 270);
+
+  --nav-bg: oklch(0.10 0.01 270 / 0.85);
+  --nav-border: rgba(255,255,255,0.06);
+  --search-bg: oklch(0.14 0.015 270);
+
+  --modal-bg: oklch(0.12 0.012 270);
+  --modal-border: oklch(0.22 0.015 270);
+}
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+.light {
+  --background: #f8f8fc;
+  --foreground: #0f0f14;
+  --card: #ffffff;
+  --card-foreground: #0f0f14;
+  --popover: #ffffff;
+  --popover-foreground: #0f0f14;
+  --primary: oklch(0.55 0.22 25);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f6;
+  --secondary-foreground: #0f0f14;
+  --muted: #f1f1f6;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f8;
+  --accent-foreground: #0f0f14;
+  --destructive: oklch(0.55 0.22 25);
+  --border: #e4e4ec;
+  --input: #f1f1f6;
+  --ring: oklch(0.55 0.22 25);
+
+  /* Semantic surface tokens */
+  --surface-1: #ffffff;
+  --surface-2: #f4f4f8;
+  --surface-3: #ededf2;
+  --surface-4: #e4e4ec;
+  --surface-border: #dddde8;
+  --body-bg: #f8f8fc;
+
+  --text-primary: #0f0f14;
+  --text-secondary: #3f3f52;
+  --text-muted: #71717a;
+  --text-faint: rgba(15,15,20,0.08);
+
+  --shimmer-from: #ededf2;
+  --shimmer-via: #e0e0ea;
+
+  --nav-bg: rgba(248,248,252,0.88);
+  --nav-border: rgba(0,0,0,0.07);
+  --search-bg: #ffffff;
+
+  --modal-bg: #ffffff;
+  --modal-border: #e4e4ec;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+
+  html {
+    font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  body {
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-border);
+    border-radius: 9999px;
+  }
+  .modal-scrollbar::-webkit-scrollbar { width: 4px; }
+  .modal-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--surface-4);
+    border-radius: 9999px;
+  }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   GLASSMORPHISM
+   ============================================================ */
+.glass {
+  background: var(--surface-1);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ============================================================
+   SHIMMER SKELETON
+   ============================================================ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-from) 25%,
+    var(--shimmer-via) 50%,
+    var(--shimmer-from) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text-pokemon {
+  background: linear-gradient(135deg, #ff6b6b 0%, #a855f7 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   POKEBALL PULSE
+   ============================================================ */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.65 0.22 25 / 0.3); }
+  50% { box-shadow: 0 0 40px oklch(0.65 0.22 25 / 0.6); }
+}
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ============================================================
+   AMBIENT ORBS
+   ============================================================ */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.light .hero-orb { filter: blur(100px); opacity: 0.07 !important; }
+
+/* ============================================================
+   TYPE AURA PARTICLE ANIMATIONS
+   Uses only transform + opacity → GPU compositor layer
+   ============================================================ */
+
+/* ── RISE  (fire, poison, ground, dragon) ── */
+@keyframes aura-rise {
+  0%   { transform: translateY(0) translateX(0) scale(1);  opacity: 0; }
+  12%  { opacity: 0.9; }
+  50%  { opacity: 0.6; }
+  100% { transform: translateY(-65px) translateX(var(--dx, 5px)) scale(0.15); opacity: 0; }
+}
+
+/* ── BUBBLE  (water) ── */
+@keyframes aura-bubble {
+  0%   { transform: translateY(0) scale(0.4);              opacity: 0; }
+  15%  { opacity: 0.75; }
+  50%  { transform: translateY(-35px) translateX(var(--dx, 6px)) scale(1);  opacity: 0.5; }
+  100% { transform: translateY(-70px) translateX(calc(var(--dx, 6px) * -1)) scale(1.3); opacity: 0; }
+}
+
+/* ── SPARK  (electric, fighting, steel) ── */
+@keyframes aura-spark {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(45deg); }
+  35%      { opacity: 1; transform: scale(1.6) rotate(45deg); }
+  50%      { opacity: 0.7; transform: scale(0.6) rotate(45deg); }
+  65%      { opacity: 1; transform: scale(1.3) rotate(45deg); }
+  80%      { opacity: 0; transform: scale(0) rotate(45deg); }
+}
+
+/* ── DRIFT  (grass, normal) ── */
+@keyframes aura-drift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(0.5);           opacity: 0; }
+  15%  { opacity: 0.65; }
+  50%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)) rotate(180deg) scale(0.8); opacity: 0.45; }
+  100% { transform: translate(var(--dx, 20px), var(--dy, -40px)) rotate(var(--rotate, 360deg)) scale(0.1); opacity: 0; }
+}
+
+/* ── FALL  (ice, dark, rock) ── */
+@keyframes aura-fall {
+  0%   { transform: translateY(0) translateX(0) scale(0.6);  opacity: 0; }
+  12%  { opacity: 0.8; }
+  50%  { opacity: 0.45; }
+  100% { transform: translateY(65px) translateX(var(--dx, -5px)) scale(0.1); opacity: 0; }
+}
+
+/* ── FLOAT  (ghost, psychic, fairy) ── */
+@keyframes aura-float {
+  0%   { transform: translate(0, 0) scale(0.3);   opacity: 0; }
+  20%  { opacity: 0.55; }
+  40%  { transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * 0.4)) scale(1); opacity: 0.5; }
+  70%  { transform: translate(var(--dx), var(--dy)) scale(0.7); opacity: 0.3; }
+  100% { transform: translate(calc(var(--dx) * 1.5), calc(var(--dy) * 1.5)) scale(0.15); opacity: 0; }
+}
+
+/* ── STREAK  (flying) ── */
+@keyframes aura-streak {
+  0%   { transform: scaleX(1) translateX(0);  opacity: 0; }
+  20%  { opacity: 0.6; }
+  100% { transform: scaleX(4) translateX(var(--dx, 30px)); opacity: 0; }
+}
+
+/* ── BUZZ  (bug) ── */
+@keyframes aura-buzz {
+  0%   { transform: translate(0, 0) scale(0.5);      opacity: 0; }
+  10%  { opacity: 0.8; }
+  25%  { transform: translate(calc(var(--dx) * 0.3), calc(var(--dy) * 0.3)) scale(1); }
+  50%  { transform: translate(calc(var(--dx) * -0.4), calc(var(--dy) * 0.6)) scale(0.8); opacity: 0.6; }
+  75%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * -0.4)) scale(0.6); }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* Reduce particle motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  [class*="aura"] span { animation: none !important; opacity: 0 !important; }
+}
+
+/* ============================================================
+   THEME TRANSITION — smooth all surfaces
+   ============================================================ */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* But don't transition transforms/opacity (breaks animations) */
+.no-theme-transition,
+.no-theme-transition * {
+  transition: none !important;
 }
