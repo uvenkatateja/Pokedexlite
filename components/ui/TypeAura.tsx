@@ -2,29 +2,29 @@
 
 import { useMemo } from 'react'
 
-/* ──────────────────────────────────────────────────────────────
-   Seeded random — stable particle positions between renders
-   ────────────────────────────────────────────────────────────── */
-function sr(seed: number): number {
-  const x = Math.sin(seed * 9301 + 49297) * 233280
-  return x - Math.floor(x)
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Per-type aura configuration
-   ────────────────────────────────────────────────────────────── */
-interface AuraConfig {
-  animation: string         // CSS @keyframes name
-  count: number             // particle count
-  colors: string[]          // palette for the particles
+/**
+ * Seeded random logic for deterministic particle positioning
+ */
+interface AuraSettings {
+  animation: string
+  count: number
+  colors: string[]
   edge: 'bottom' | 'top' | 'all' | 'sides'
-  blur: number              // filter: blur(Xpx) on each particle
+  blur: number
   sizeRange: [number, number]
   durationRange: [number, number]
   shape: 'circle' | 'diamond' | 'streak' | 'leaf'
 }
 
-const AURA: Record<string, AuraConfig> = {
+/**
+ * Seeded pseudo-random generator for stable particle layout
+ */
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed * 9301 + 49297) * 233280
+  return x - Math.floor(x)
+}
+
+const CONFIGS: Record<string, AuraSettings> = {
   fire: {
     animation: 'aura-rise',
     count: 10,
@@ -207,39 +207,40 @@ const AURA: Record<string, AuraConfig> = {
   },
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Particle position generator — places particles on edges
-   ────────────────────────────────────────────────────────────── */
-function getPosition(edge: AuraConfig['edge'], seed: number) {
+/**
+ * Logic to anchor particles to specific card edges
+ */
+function calculatePosition(edge: AuraSettings['edge'], seed: number) {
   const pos: React.CSSProperties = {}
+  const r = seededRandom
   const edgePick = edge === 'all'
-    ? (['top', 'bottom', 'left', 'right'] as const)[Math.floor(sr(seed) * 4)]
+    ? (['top', 'bottom', 'left', 'right'] as const)[Math.floor(r(seed) * 4)]
     : edge === 'sides'
-    ? (['left', 'right'] as const)[Math.floor(sr(seed) * 2)]
+    ? (['left', 'right'] as const)[Math.floor(r(seed) * 2)]
     : edge
 
   switch (edgePick) {
     case 'bottom':
-      pos.bottom = `${-2 + sr(seed + 1) * 6}px`
-      pos.left = `${5 + sr(seed + 2) * 90}%`
+      pos.bottom = `${-2 + r(seed + 1) * 6}px`
+      pos.left = `${5 + r(seed + 2) * 90}%`
       break
     case 'top':
-      pos.top = `${-2 + sr(seed + 1) * 6}px`
-      pos.left = `${5 + sr(seed + 2) * 90}%`
+      pos.top = `${-2 + r(seed + 1) * 6}px`
+      pos.left = `${5 + r(seed + 2) * 90}%`
       break
     case 'left':
-      pos.left = `${-2 + sr(seed + 1) * 6}px`
-      pos.top = `${5 + sr(seed + 2) * 90}%`
+      pos.left = `${-2 + r(seed + 1) * 6}px`
+      pos.top = `${5 + r(seed + 2) * 90}%`
       break
     case 'right':
-      pos.right = `${-2 + sr(seed + 1) * 6}px`
-      pos.top = `${5 + sr(seed + 2) * 90}%`
+      pos.right = `${-2 + r(seed + 1) * 6}px`
+      pos.top = `${5 + r(seed + 2) * 90}%`
       break
   }
   return pos
 }
 
-function getShape(shape: AuraConfig['shape']): React.CSSProperties {
+function getParticleShape(shape: AuraSettings['shape']): React.CSSProperties {
   switch (shape) {
     case 'circle':
       return { borderRadius: '50%' }
@@ -252,52 +253,50 @@ function getShape(shape: AuraConfig['shape']): React.CSSProperties {
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   TypeAura component
-   ────────────────────────────────────────────────────────────── */
+/**
+ * Core TypeAura component for type-specific visual effects
+ */
 interface TypeAuraProps {
   type: string
 }
 
 export function TypeAura({ type }: TypeAuraProps) {
-  const config = AURA[type] || AURA.normal
+  const settings = CONFIGS[type] || CONFIGS.normal
 
-  const particles = useMemo(() => {
-    return Array.from({ length: config.count }, (_, i) => {
-      const baseSeed = i * 17 + (type.charCodeAt(0) || 65)
-      const size = config.sizeRange[0] + sr(baseSeed + 3) * (config.sizeRange[1] - config.sizeRange[0])
-      const color = config.colors[Math.floor(sr(baseSeed + 4) * config.colors.length)]
-      const delay = sr(baseSeed + 5) * 3
-      const duration = config.durationRange[0] + sr(baseSeed + 6) * (config.durationRange[1] - config.durationRange[0])
+  const elements = useMemo(() => {
+    return Array.from({ length: settings.count }, (_, i) => {
+      const seed = i * 17 + (type.charCodeAt(0) || 65)
+      const size = settings.sizeRange[0] + seededRandom(seed + 3) * (settings.sizeRange[1] - settings.sizeRange[0])
+      const color = settings.colors[Math.floor(seededRandom(seed + 4) * settings.colors.length)]
+      const delay = seededRandom(seed + 5) * 3
+      const duration = settings.durationRange[0] + seededRandom(seed + 6) * (settings.durationRange[1] - settings.durationRange[0])
 
-      // Random drift direction for CSS custom properties
-      const dx = (sr(baseSeed + 7) - 0.5) * 30
-      const dy = (sr(baseSeed + 8) - 0.5) * 40
+      const dx = (seededRandom(seed + 7) - 0.5) * 30
+      const dy = (seededRandom(seed + 8) - 0.5) * 40
 
-      const position = getPosition(config.edge, baseSeed)
-      const shapeStyle = getShape(config.shape)
+      const coords = calculatePosition(settings.edge, seed)
+      const shape = getParticleShape(settings.shape)
 
-      const style: React.CSSProperties = {
+      const props: React.CSSProperties = {
         position: 'absolute',
         width: `${size}px`,
         height: `${size}px`,
         background: color,
-        filter: config.blur > 0 ? `blur(${config.blur}px)` : undefined,
+        filter: settings.blur > 0 ? `blur(${settings.blur}px)` : undefined,
         opacity: 0,
-        animation: `${config.animation} ${duration.toFixed(2)}s ${delay.toFixed(2)}s infinite ease-out`,
+        animation: `${settings.animation} ${duration.toFixed(2)}s ${delay.toFixed(2)}s infinite ease-out`,
         willChange: 'transform, opacity',
         pointerEvents: 'none',
-        // Custom properties for keyframe variation
         ['--dx' as string]: `${dx.toFixed(1)}px`,
         ['--dy' as string]: `${dy.toFixed(1)}px`,
-        ['--rotate' as string]: `${(sr(baseSeed + 9) * 360).toFixed(0)}deg`,
-        ...position,
-        ...shapeStyle,
+        ['--rotate' as string]: `${(seededRandom(seed + 9) * 360).toFixed(0)}deg`,
+        ...coords,
+        ...shape,
       }
 
-      return style
+      return props
     })
-  }, [type, config])
+  }, [type, settings])
 
   return (
     <div
@@ -306,8 +305,8 @@ export function TypeAura({ type }: TypeAuraProps) {
                  transition-opacity duration-500 ease-out"
       aria-hidden="true"
     >
-      {particles.map((style, i) => (
-        <span key={i} style={style} />
+      {elements.map((s, i) => (
+        <span key={i} style={s} />
       ))}
     </div>
   )

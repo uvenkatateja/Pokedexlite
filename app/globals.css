@@ -32,9 +32,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* ============================================================
-   DARK THEME (default)
-   ============================================================ */
+/** 
+ * DARK THEME (default)
+ */
 :root,
 .dark {
   --background: oklch(0.10 0.01 270);
@@ -81,9 +81,9 @@
   --modal-border: oklch(0.22 0.015 270);
 }
 
-/* ============================================================
-   LIGHT THEME
-   ============================================================ */
+/** 
+ * LIGHT THEME
+ */
 .light {
   --background: #f8f8fc;
   --foreground: #0f0f14;
@@ -128,9 +128,9 @@
   --modal-border: #e4e4ec;
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
+/**
+ * BASE STYLES
+ */
 @layer base {
   * { @apply border-border outline-ring/50; }
 
@@ -163,9 +163,9 @@
   .hide-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* ============================================================
-   GLASSMORPHISM
-   ============================================================ */
+/**
+ * GLASSMORPHISM UTILS
+ */
 .glass {
   background: var(--surface-1);
   border: 1px solid var(--surface-border);
@@ -173,9 +173,9 @@
   -webkit-backdrop-filter: blur(20px);
 }
 
-/* ============================================================
-   SHIMMER SKELETON
-   ============================================================ */
+/**
+ * SHIMMER SKELETON
+ */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -192,9 +192,9 @@
   animation: shimmer 1.5s infinite;
 }
 
-/* ============================================================
-   GRADIENT TEXT
-   ============================================================ */
+/**
+ * BRAND GRADIENTS
+ */
 .gradient-text-pokemon {
   background: linear-gradient(135deg, #ff6b6b 0%, #a855f7 50%, #3b82f6 100%);
   -webkit-background-clip: text;
@@ -202,18 +202,18 @@
   background-clip: text;
 }
 
-/* ============================================================
-   POKEBALL PULSE
-   ============================================================ */
+/**
+ * POKEBALL PULSE
+ */
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 20px oklch(0.65 0.22 25 / 0.3); }
   50% { box-shadow: 0 0 40px oklch(0.65 0.22 25 / 0.6); }
 }
 .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
 
-/* ============================================================
-   AMBIENT ORBS
-   ============================================================ */
+/**
+ * AMBIENT HERO ORBS
+ */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
@@ -224,10 +224,10 @@
 
 .light .hero-orb { filter: blur(100px); opacity: 0.07 !important; }
 
-/* ============================================================
-   TYPE AURA PARTICLE ANIMATIONS
-   Uses only transform + opacity → GPU compositor layer
-   ============================================================ */
+/**
+ * TYPE AURA PARTICLE ANIMATIONS
+ * Uses only transform + opacity for GPU compositor performance
+ */
 
 /* ── RISE  (fire, poison, ground, dragon) ── */
 @keyframes aura-rise {
@@ -301,9 +301,9 @@
   [class*="aura"] span { animation: none !important; opacity: 0 !important; }
 }
 
-/* ============================================================
-   THEME TRANSITION — smooth all surfaces
-   ============================================================ */
+/**
+ * THEME TRANSITION
+ */
 *, *::before, *::after {
   transition-property: background-color, border-color, color, box-shadow;
   transition-duration: 0.2s;

@@ -82,7 +82,9 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
 
-      {/* ── Compact Page Header ─────────────────────────────── */}
+      {/** 
+       * Page Header: Search & Filters
+       */}
       <div className="border-b" style={{ borderColor: 'var(--surface-border)' }}>
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-col gap-4">
@@ -109,7 +111,9 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* ── Pokémon Grid ──────────────────────────────────────── */}
+      {/** 
+       * Main Content: Pokémon Grid
+       */}
       <div className="container mx-auto px-4 py-5">
         {error ? (
           <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -146,7 +150,9 @@ export default function HomePage() {
         )}
       </div>
 
-      {/* ── Detail Modal ────────────────────────────────────── */}
+      {/** 
+       * Pokémon Detail Modal
+       */}
       <PokemonDetailModal
         pokemon={detailPokemon}
         description={description}
