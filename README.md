@@ -2,10 +2,8 @@
 
 A modern, production-quality Pokédex web application built with **Next.js 16**, **TypeScript**, and **TailwindCSS v4**. Browse 1010+ Pokémon, search by name, filter by type, mark favourites, and view detailed stats — all with a premium dark-mode UI and smooth animations.
 
-## 🚀 Live Demo
 
-[**View Live Demo →**](#) *(Add your Vercel URL here after deploying)*
-
+👉 [View Live Demo](https://pokedexlite-two.vercel.app/)
 ---
 
 ## ✨ Features
